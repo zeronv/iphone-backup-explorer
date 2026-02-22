@@ -22,6 +22,7 @@ import plistlib
 from pathlib import Path
 from collections import defaultdict
 from datetime import datetime
+from typing import Optional
 
 # ─── CONFIG ───────────────────────────────────────────────────────────────────
 
@@ -104,7 +105,7 @@ def classify_file(domain: str, relative_path: str) -> str:
     return "Other"
 
 
-def detect_google_drive() -> Path | None:
+def detect_google_drive() -> Optional[Path]:
     """Auto-detect Google Drive mount point."""
     cloud_storage = Path.home() / "Library/CloudStorage"
     if not cloud_storage.exists():
@@ -117,7 +118,7 @@ def detect_google_drive() -> Path | None:
     return None
 
 
-def resolve_output_path(user_output: str | None) -> Path:
+def resolve_output_path(user_output: Optional[str]) -> Path:
     """Pick the best output location."""
     if user_output:
         output = Path(user_output)
